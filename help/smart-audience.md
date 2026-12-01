@@ -4,9 +4,9 @@ description: 了解如何使用智能受众(Beta)构建帐户列表、添加CRM�
 feature: Agentic AI, Sales Insights, Account Journeys
 role: User
 badgeBeta: label="Beta 版" type="Informative"
-source-git-commit: 633ca975d4fe58bdcc84caf633049ae1190b0f56
+source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
 workflow-type: tm+mt
-source-wordcount: '1313'
+source-wordcount: '1351'
 ht-degree: 0%
 ---
 
@@ -46,6 +46,9 @@ ht-degree: 0%
 | 所有权 | 您的帐户或分配给指定所有者的帐户 |
 | 管道 | 无论是否具有开放商机的帐户，均须遵守[Salesforce限制](#current-scope-and-limits) |
 | 帐户详细信息 | 名称、网站或域以及帐号 |
+| 您的CRM帐户字段 | 自定义字段和您组织的选择列表值，如行业中使用的值 |
+
+对于Salesforce和Microsoft Dynamics 365，帐户描述使用您组织自己的CRM帐户字段，包括自定义字段。 使用您的组织使用的选取列表值，即使这些值与常见的行业名称不同也是如此。
 
 其他示例请求包括：
 
@@ -139,7 +142,7 @@ ht-degree: 0%
 查看潜在客户后，将所需的潜在客户添加到现有出站工作流。
 
 1. 在&#x200B;**[!UICONTROL 潜在客户]**&#x200B;选项卡上，筛选并选择所需的潜在客户。 例如，选择电子邮件地址最低分数为70的潜在客户。
-1. 选择&#x200B;**[!UICONTROL 添加到出站工作流]**。
+1. Select **[!UICONTROL 添加到出站工作流]**。
 1. 选择工作流并进行确认。
 1. 查看确认。 **[!UICONTROL Workflow]**&#x200B;列显示已添加潜在客户的&#x200B;**[!UICONTROL 已分配]**。
 
@@ -152,7 +155,6 @@ ht-degree: 0%
 在Beta过程中，请牢记以下限制：
 
 * 请求一列或每个请求一个信号。
-* 智能受众使用标准CRM帐户字段。 不支持自定义CRM字段。
 * 不支持按帐户拥有的产品进行筛选。
 * 对于Salesforce，无法查找具有未完成销售机会的客户。 查找没有未结商机的帐户适用于这两个CRM。
 * 对于Salesforce，有关为特定角色（如销售代表）招聘的请求不可用。

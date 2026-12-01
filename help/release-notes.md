@@ -9,15 +9,22 @@ product_v2:
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: adcfe279f38ca319589612820351c48af750bad9
+source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
 workflow-type: tm+mt
-source-wordcount: '821'
-ht-degree: 10%
+source-wordcount: '1069'
+ht-degree: 9%
 ---
 # [!DNL Adobe Marketo Qualifier] 发行说明
 
 ## 2026年11月版
 
+* 在Leads列表中显示每个商机的链接联系人的详细信息，按联系人和帐户字段过滤商机，并通过联系人和帐户令牌个性化发送给商机的电子邮件。 [了解详情](prospects.md#show-contact-details-in-the-leads-list)。
+* 将Select潜在客户添加到叫客工作流或批准其电子邮件时会批量处理这些潜在客户。 按住Shift并单击可在添加潜在客户时选择范围。 [了解详情](outbound-workflows.md#step-5-add-prospects-and-start-email-generation)。
+* 现在，预订的会议、LinkedIn InMails以及来自出站工作流的呼叫在[!DNL Marketo Engage]中显示为活动，因此营销人员可以在智能列表、触发器和报表中使用它们。 [了解详情](integrations.md#configure-activity-sync-outbound-mapping)。
+* 使用您自己的CRM帐户字段（包括自定义字段和您组织的选择列表值，如行业）描述智能受众(Beta)帐户。 [了解详情](smart-audience.md#describe-and-preview-accounts)。
+* 在Outbound performance的Emails选项卡中搜索团队成员，以快速查找代表的电子邮件结果。 [了解详情](performance.md#emails-tab)。
+* 潜在客户现在可在[!DNL Adobe Marketo Qualifier]中通过自己的预订页面预订会议，并且您的Outlook或Google日历中的打开时间会以他们所在的时区显示。 您的预订链接将添加到您的外联电子邮件中，每个预订都将被计数，包括转发电子邮件中的预订，并且预订的会议将列在一个位置。 [了解详情](outbound-workflows.md#meeting-booking)。
+* 链接到其他记录的CRM字段，例如“所有者”、“创建者”、“促销活动”和“父帐户”，现在会在潜在客户列表、潜在客户页面和电子邮件个性化中显示该记录的名称。 管理员可以将链接的字段和数字字段设为可过滤字段，这样代表就可以按名称过滤潜在客户，按其帐户的链接记录过滤联系人，并按编号进行过滤，如“否”。 员工的ID。 [了解详情](prospects.md#filter-and-find-prospects)。
 * 通过将&#x200B;**[!UICONTROL 发送到Marketo Qualifier]**&#x200B;流程步骤添加到任何触发器或批处理Smart Campaign，将潜在客户从[!DNL Marketo Engage]发送到[!DNL Marketo Qualifier]，无需设置webhook或API凭据。 建议将匹配叫客工作流的潜在客户发送给其所有者进行审阅。 [了解详情](marketing-highlights-setup.md)。
 * 用纯语言描述您要联系的人员，并将其转化为CRM潜在客户和联系人过滤器，在“出站工作流”定位中使用每个“潜在客户”和“联系人”过滤器，并在保存之前预览匹配的潜在客户。 [了解详情](outbound-workflows.md#step-2-configure-targeting-filters)。
 * 在文本字段（如职务和电子邮件）中同时按多个值过滤潜在客户，每个过滤器最多可包含五个值。 [了解详情](prospects.md#filter-and-find-prospects)。
@@ -67,7 +74,7 @@ ht-degree: 10%
 
 此版本包括：
 
-* 通过AI生成的活动摘要和基于信号的评分，确定潜在客户和客户的优先级。 [&#128279;](accounts.md#account-insights)了解有关潜在客户或[帐户的更多信息](prospects.md#review-prospect-details)。
+* 通过AI生成的活动摘要和基于信号的评分，确定潜在客户和客户的优先级。 [了解有关潜在客户或[帐户的更多信息](prospects.md#review-prospect-details)](accounts.md#account-insights)。
 * 目标驱动的出站工作流，具有AI建议的节奏和草拟的电子邮件。 [了解详情](outbound-workflows.md)。
 * 电话、LinkedIn InMails和电子邮件审阅的统一任务队列。 [了解详情](tasks.md)。
 * 通过日历集成自动预订会议。 [了解详情](outbound-workflows.md#meeting-booking)。

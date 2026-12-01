@@ -19,15 +19,15 @@ level_v2:
 topic_v2:
   - id: b5520579-b31f-4df7-9281-f0d9f91e2edc
     internal-label: Customer engagement
-source-git-commit: adcfe279f38ca319589612820351c48af750bad9
+source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
 workflow-type: tm+mt
-source-wordcount: '1172'
+source-wordcount: '1225'
 ht-degree: 0%
 ---
 
 # 任务
 
-使用&#x200B;**[!UICONTROL 任务]**&#x200B;完成出站工作流生成的操作。 选择任务，执行操作，将任务标记为“完成”，然后在不离开页面的情况下继续执行下一个任务。
+使用&#x200B;**[!UICONTROL 任务]**&#x200B;完成出站工作流生成的操作。 Select任务，执行操作，将任务标记为“完成”，然后在不离开页面的情况下继续执行下一个任务。
 
 在左侧导航中，转到&#x200B;**[!UICONTROL 活动]** > **[!UICONTROL 任务]**。
 
@@ -75,6 +75,8 @@ ht-degree: 0%
 
 * **[!UICONTROL 标记完成]** — 请在发出呼叫、发送InMail或查看电子邮件后执行此操作。 队列前进到下一个任务。
 * **[!UICONTROL 跳过]** — 当您无法完成此步骤但希望将潜在客户保留在出站工作流中时，请使用此操作。 前景进入下一个步调。
+
+当[活动同步](integrations.md#configure-activity-sync-outbound-mapping)开启时，标记电话或LinkedInMail任务完成会自动记录[!DNL Marketo Engage]中匹配人员的&#x200B;**[!UICONTROL 销售电话]**&#x200B;或&#x200B;**[!UICONTROL 销售LinkedIn活动]**&#x200B;活动。 活动包括“出站工作流”名称、代表、电话记录或InMail内容。 您无需单独记录活动。
 
 如果呼叫和LinkedInMail任务在配置的阈值后仍未完成，则可以自动跳过这些任务。 自动跳过会加快潜在客户的发展速度，不会影响计划的电子邮件接触点。
 
