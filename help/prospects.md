@@ -26,22 +26,36 @@ level_v2:
 topic_v2:
   - id: fd2e3797-f2ea-4b36-a9af-52acf5e90513
     internal-label: Customer profiles
-source-git-commit: adcfe279f38ca319589612820351c48af750bad9
+source-git-commit: 2185b47c53a2382dc2e6baa8bf62bb3118c4410a
 workflow-type: tm+mt
-source-wordcount: '1058'
-ht-degree: 1%
+source-wordcount: '1339'
+ht-degree: 0%
 ---
 
 # 潜在客户
 
 要查看您可以访问的潜在客户和联系人，请在左侧导航中选择&#x200B;**[!UICONTROL 潜在客户]**。 使用列表可查看每个潜在客户的状态和最新活动。
 
+链接到记录（如“所有者”、“创建者”、“促销活动”或“父帐户”）的CRM字段会显示链接记录的名称。
+
 ![显示潜在客户管理的潜在客户状态和最后一个活动的潜在客户表](./assets/prospects.png){width="800" zoomable="yes"}
 
-* 在连接的CRM中分配给您的&#x200B;**[!UICONTROL 潜在客户]**&#x200B;潜在客户。
-* 在连接的CRM中分配给您的&#x200B;**[!UICONTROL 联系人]**&#x200B;联系人及其关联帐户。 联系人详细信息还包括所有者的姓名。 这些详细信息适用于Salesforce和Microsoft Dynamics 365。
+* 在连接的CRM中分配给您的&#x200B;**[!UICONTROL 潜在客户]**&#x200B;潜在客户，包括来自每个潜在客户链接联系人的详细信息（如果可用）。
+* 在连接的CRM中分配给您的&#x200B;**[!UICONTROL 联系人]**&#x200B;联系人，包括其关联帐户。 联系人详细信息还包括所有者的姓名。 这些详细信息适用于Salesforce和Microsoft Dynamics 365。
 * 从Marketo Engage发送的&#x200B;**[!UICONTROL 营销亮点]**&#x200B;潜在客户触发器或批量智能营销活动，包括电子邮件打开数或点击数等参与度。
 * **[!UICONTROL 人员列表]**&#x200B;您手动导入或添加的潜在客户。
+
+## 在潜在客户列表中显示联系人详细信息
+
+**[!UICONTROL 潜在客户]**&#x200B;列表可以显示每个潜在客户链接联系人的详细信息以及潜在客户字段。 这些详细信息包括联系人的姓名、电子邮件、职务、电话、所有者、创建和更新日期以及管理员映射的字段。
+
+1. 在&#x200B;**[!UICONTROL 潜在客户]**&#x200B;列表中，打开&#x200B;**[!UICONTROL 查看设置]**。
+1. 显示并重新排序所需的联系人列。
+1. 若要将联系人列淡化，以便容易区别于潜在客户列，请选择&#x200B;**[!UICONTROL 从Contacts]**&#x200B;中突出显示列。
+
+与潜在客户列共享名称的联系人列使用其源进行标记，如&#x200B;**[!UICONTROL 职务（联系人）]**。
+
+提供了Salesforce和Microsoft Dynamics 365的链接联系人详细信息。 在Salesforce中，联系人详细信息可用于已转换为联系人的潜在客户。
 
 ## 查看目标客户上下文并导出列表
 
@@ -67,11 +81,11 @@ ht-degree: 1%
 
    ![人员列表](assets/prospects-people-list.png){width="800" zoomable="yes"}
 
-1. 选择&#x200B;**[!UICONTROL +添加人员]**，然后选择&#x200B;**[!UICONTROL 导入CSV]**&#x200B;或&#x200B;**[!UICONTROL 添加人员]**。
+1. Select **[!UICONTROL +添加人员]**，然后选择&#x200B;**[!UICONTROL 导入CSV]**&#x200B;或&#x200B;**[!UICONTROL 添加人员]**。
 
    * 对于CSV导入，请上传`firstname,email`格式的CSV。
      名字和电子邮件为必填项。 姓氏是可选的。 CSV模板不包括CRM商机ID列，但您可以在导入之前将该列及其值添加到文件中。 如果导入失败，请查看错误消息以了解要更正的字段或值，然后再次上传文件。
-     映射任何自定义或附加CSV字段，而不仅仅是标准字段。 Marketo Qualifier会将这些值保存到每个潜在客户中，并在以后提供这些值，包括生成[电子邮件](outbound-workflows.md#step-5-add-prospects-and-start-email-generation)。
+     映射自定义或附加CSV字段，而不仅仅是标准字段。 Marketo Qualifier会将这些值保存到每个潜在客户中，并在以后提供这些值，包括生成[电子邮件](outbound-workflows.md#step-5-add-prospects-and-start-email-generation)。
    * 要手动添加人员，请在表单中输入其详细信息。
 
 1. 选择&#x200B;**[!UICONTROL 保存]**。
@@ -91,9 +105,15 @@ ht-degree: 1%
 
 管理员还可以使映射的CRM字段可用作过滤器。 在&#x200B;**[!UICONTROL 管理员设置]**&#x200B;中，为用户用于查找潜在客户的每个字段打开&#x200B;**[!UICONTROL 可筛选]**。 查看[映射CRM字段](integrations.md#map-crm-fields-inbound-mapping)。
 
+支持的字段包括链接到其他CRM记录的字段和编号字段。 按记录的名称筛选链接的字段，例如&#x200B;**[!UICONTROL Campaign]**&#x200B;包含`Webinar`或&#x200B;**[!UICONTROL 创建者]**&#x200B;为`Jane`。 使用数字字段，如&#x200B;**[!UICONTROL 否。 员工]**，以按公司规模或其他计数缩小潜在客户。 将这些条件与其他CRM筛选器组合，或在[出站工作流目标](outbound-workflows.md#step-2-configure-targeting-filters)中使用它们。
+
+在&#x200B;**[!UICONTROL 潜在客户]**&#x200B;列表中，您可以按潜在客户链接联系人和帐户中的字段进行筛选，并将其与潜在客户筛选条件相结合。 管理员使用与&#x200B;**[!UICONTROL 联系人]**&#x200B;列表相同的字段映射来选择可过滤的联系人和帐户字段。
+
 在&#x200B;**[!UICONTROL 我的机会联系人]**&#x200B;中，您还可以按联系人关联机会中的字段筛选联系人，如阶段、类型和关闭日期。 机会字段具有标签，例如&#x200B;**[!UICONTROL 阶段（机会）]**，这会将它们与联系人字段区分开来。 您的管理员控制哪些机会字段可用作过滤器。
 
 您还可以按联系人关联帐户中的字段（如行业、地区或帐户类型）筛选联系人。 管理员选择可过滤的帐户字段。 合并客户、联系人和机会过滤器，以查找特定行业中处于特定角色的联系人。 帐户字段筛选适用于Salesforce和Microsoft Dynamics 365，并且相同的字段可用于[出站工作流目标](outbound-workflows.md#step-2-configure-targeting-filters)。
+
+帐户字段可以包含链接的记录，如帐户的&#x200B;**[!UICONTROL 创建者]**。 在&#x200B;**[!UICONTROL 所有]**、**[!UICONTROL 我的联系人]**&#x200B;和&#x200B;**[!UICONTROL 我的机会联系人]**&#x200B;视图中，可以按联系人的帐户链接记录筛选联系人。
 
 ### 按营销亮点过滤
 
@@ -101,7 +121,7 @@ ht-degree: 1%
 
 要按营销亮点筛选潜在客户，请执行以下操作：
 
-1. 选择&#x200B;**[!UICONTROL 筛选器]**。
+1. Select **[!UICONTROL 筛选器]**。
 1. 添加营销亮点过滤器并设置活动类型、营销活动或其他属性，以重点关注重要的参与。
 
 每个潜在客户显示其最新的[!DNL Marketo]活动以及最近的历史记录。 该活动可显示商机的到达方式，例如&#x200B;**[!UICONTROL 从批次营销活动]**&#x200B;添加。
@@ -110,7 +130,7 @@ ht-degree: 1%
 
 ## 查看目标客户详细信息
 
-要打开目标客户配置文件，请选择目标客户。 在联系您之前，先查看重要的信号：
+要打开目标客户配置文件，请选择目标客户。 在联系潜在客户之前查看相关信息：
 
 * **AI人员摘要** — 商机或联系人及其最近参与的AI写入快照。 在查看各个活动之前，使用摘要快速了解相关人员。 运行[!DNL Marketo Optimizer] Prime或Ultimate的实例上提供了AI人员摘要。
 * **活动列表** — 按时间顺序排列的列表，显示过去90天的营销活动。
@@ -121,10 +141,10 @@ ht-degree: 1%
 
 除了现用AI人员摘要之外，您还可以从&#x200B;**[!UICONTROL 会议研究]**&#x200B;选项卡（**[!UICONTROL 帐户研究]**&#x200B;旁边）生成针对特定即将到来的呼叫定制的会议准备。
 
-“会议准备”将有关潜在客户及其公司的Web调查与有关使用您销售产品的同类客户的案例分析中的证据结合起来。 案例研究谈话要点可包括可衡量的客户结果。 这些来源被合并成一个简短，谈话要点按相关性排序。 每个谈话要点都表明它是来自案例研究、网络研究还是两者兼而有之。 如果没有相关的案例研究证据，则会议准备使用Web研究。
+“会议准备”将有关潜在客户及其公司的Web调查与有关使用您销售产品的同类客户的案例分析中的证据结合起来。 案例研究谈话要点可包括可衡量的客户结果。 这些资料来源被合并成一个简短，按相关性排列谈话要点。 每个谈话要点都表明它是来自案例研究、网络研究还是两者兼而有之。 如果没有相关的案例研究证据，则会议准备使用Web研究。
 
 * **基于目标** — 如果潜在客户注册了正在运行的出站工作流，请选择它。 准备工作将与该叫客工作流的目标保持一致，如预订会议或重新吸引潜在客户。
-* **自定义提示** — 输入您要准备的内容，例如`Focus on renewal risk`或`Prepare for a technical deep dive with their IT lead`。 准备与您的提示相匹配。 当目标客户不在正在运行的出站工作流中时，自定义提示选项可用。
+* **自定义提示** — 输入您要准备的主题，例如`Focus on renewal risk`或`Prepare for a technical deep dive with their IT leader`。 准备与您的提示相匹配。 当目标客户不在正在运行的出站工作流中时，自定义提示选项可用。
 
 此简介将持续遵循您选择的出站工作流目标或自定义提示。 生成会议准备的方式不会改变。
 

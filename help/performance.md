@@ -22,9 +22,9 @@ level_v2:
 topic_v2:
   - id: aa2f3246-cb95-4b30-8899-fdf7d73550cc
     internal-label: Reporting
-source-git-commit: fcdc5d36cbb1500cf984e1439291aa8dbf17b72b
+source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
 workflow-type: tm+mt
-source-wordcount: '404'
+source-wordcount: '477'
 ht-degree: 0%
 ---
 
@@ -39,7 +39,7 @@ ht-degree: 0%
 这些控件适用于两个视图和所有选项卡：
 
 * **[!UICONTROL 筛选器]**：若要按团队成员和营销活动缩小仪表板的范围，请选择&#x200B;**[!UICONTROL 筛选器]**。
-* **[!UICONTROL 时间段]**：选择7、15、30、60、90、180或365天的报告时段。
+* **[!UICONTROL 时段]**：Select的报告时段为7、15、30、60、90、180或365天。
 
 ## 组织绩效
 
@@ -60,7 +60,7 @@ ht-degree: 0%
 
 * **磁贴**：默认情况下显示打开率和点击率，以便在不同数量的营销活动之间比较性能。 要查看已发送、已打开、已单击和已回复的电子邮件的原始计数，请选择切换开关。
 * **每周电子邮件趋势图**：按周显示电子邮件活动。
-* 代表性电子邮件性能表。
+* 代表性电子邮件性能表。 搜索团队成员的表格以查找其电子邮件结果，而无需滚动完整列表。
 
 Marketo Qualifier会为“不在办公室”回复和退回分配不同的状态，以便您能够将它们与“潜在客户参与”区分开来。
 
@@ -80,7 +80,11 @@ Marketo Qualifier会为“不在办公室”回复和退回分配不同的状态
 * **促销活动量度趋势图**：选定时间段内的促销活动KPI。
 * **[!UICONTROL 营销活动]**&#x200B;表：每个营销活动的电子邮件、会议、呼叫和LinkedIn消息活动。 要查看营销活动的代表级别详细信息，请展开其行。
 
-请参阅[会议预订](outbound-workflows.md#meeting-booking)，了解预订的生成方式。
+## 已预定会议
+
+**[!UICONTROL 预订的会议]**&#x200B;计入代表个人预订页面上的预订，包括通过转发链接进行的预订。 每个预订都链接到叫客工作流及其背后的代表。 如果潜在客户通过链接转发代表的电子邮件和同事预订，则会为该代表计入预订。
+
+有关预订体验和已预订会议的列表，请参阅[会议预订](outbound-workflows.md#meeting-booking)。
 
 >[!MORELIKETHIS]
 >

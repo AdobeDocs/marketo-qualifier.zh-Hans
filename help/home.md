@@ -21,9 +21,9 @@ level_v2:
 topic_v2:
   - id: bbbea26f-9621-49eb-9ab8-e06fb3bbce8c
     internal-label: Artificial intelligence
-source-git-commit: df256cf271296b82fab2ed10725a0d6bd165e05b
+source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
 workflow-type: tm+mt
-source-wordcount: '553'
+source-wordcount: '555'
 ht-degree: 17%
 ---
 
@@ -39,7 +39,7 @@ ht-degree: 17%
 * **通过以纯语言描述帐户、添加CRM数据和增长信号以及查看出站工作流的已评分潜在客户，使用[智能受众(Beta)](smart-audience.md)**&#x200B;构建目标列表。
 * **构建目标驱动的出站工作流**，其中AI为每个潜在客户建议节奏并草稿个性化电子邮件。
 * **在一个队列中处理外联**&#x200B;以进行电话通话、LinkedIn InMails和电子邮件审核。
-* **通过连接您的日历并将个人预订链接插入您的节奏中，自动预订会议**。
+* 通过连接日历&#x200B;**自动预约会议**。 您的个人预订链接将添加到您的外联电子邮件中。
 * **通过在知识中心构建行动手册，使用您自己的资料通知AI外展人员**。
 * **使用自然语言提问** AI Chat，它使用您的CRM、参与和知识中心数据。
 * **通过电子邮件和会议预约报告跟踪外展业绩**。

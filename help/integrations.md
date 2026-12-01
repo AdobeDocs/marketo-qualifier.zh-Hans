@@ -25,9 +25,9 @@ level_v2:
 topic_v2:
   - id: df401a2a-327d-468c-a5e4-b7b7ccd071a0
     internal-label: Data integration
-source-git-commit: adcfe279f38ca319589612820351c48af750bad9
+source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
 workflow-type: tm+mt
-source-wordcount: '1517'
+source-wordcount: '1770'
 ht-degree: 0%
 ---
 
@@ -47,7 +47,7 @@ ht-degree: 0%
 
 每个代表都连接自己的Outlook帐户：
 
-1. 选择&#x200B;**[!UICONTROL 连接Outlook]**。
+1. Select **[!UICONTROL 连接Outlook]**。
 1. 使用您的Microsoft帐户登录。
 1. 审阅并批准请求的访问权限。
 
@@ -84,7 +84,7 @@ Marketo Qualifier只读取它发送的电子邮件回复，而不会读取收件
 
 ## 管理CRM连接
 
-选择&#x200B;**[!UICONTROL CRM连接]**。 该页面包含&#x200B;**[!UICONTROL Salesforce]**&#x200B;和&#x200B;**[!UICONTROL Microsoft]** (Microsoft Dynamics 365)的卡片。 每个信息卡都会显示以下状态之一：
+Select **[!UICONTROL CRM连接]**。 该页面包含&#x200B;**[!UICONTROL Salesforce]**&#x200B;和&#x200B;**[!UICONTROL Microsoft]** (Microsoft Dynamics 365)的卡片。 每个信息卡都会显示以下状态之一：
 
 | 状态 | 含义 |
 | --- | --- |
@@ -117,7 +117,7 @@ Marketo Qualifier只读取它发送的电子邮件回复，而不会读取收件
 
    >[!ENDTABS]
 
-1. 选择&#x200B;**[!UICONTROL 连接]**（编辑时选择&#x200B;**[!UICONTROL 保存]**）。
+1. Select **[!UICONTROL 连接]**（编辑时为&#x200B;**[!UICONTROL 保存]**）。
 
 如果Marketo Qualifier拒绝凭据，则会确定原因，例如凭据无效或过期、缺少权限或无法识别的Dynamics租户。 请更正该值并重试。
 
@@ -145,12 +145,12 @@ Marketo Qualifier只读取它发送的电子邮件回复，而不会读取收件
 
    ![添加分区](assets/crm-add-section.png){width="800" zoomable="yes"}
 
-1. 在&#x200B;**选择节**&#x200B;步骤中，选择实体类型，然后选择&#x200B;**[!UICONTROL 下一步]**：
+1. 在&#x200B;**Select部分**&#x200B;步骤中，选择实体类型，然后选择&#x200B;**[!UICONTROL 下一步]**：
 
    | 实体 | 显示其字段的位置 |
    | --- | --- |
    | **[!UICONTROL 潜在客户]** | 目标客户的&#x200B;**[!UICONTROL 人员]**&#x200B;选项卡。 |
-   | **[!UICONTROL 联系人]** | 联系人记录。 |
+   | **[!UICONTROL 联系人]** | 联系人记录。 映射的联系人字段也可以在&#x200B;**[!UICONTROL 潜在客户]**&#x200B;列表中显示为列。 |
    | **[!UICONTROL 帐户]** | **[!UICONTROL 帐户]**&#x200B;选项卡。 查看[帐户](accounts.md)。 |
    | **[!UICONTROL 商机]** | 客户的机会详细信息。 |
 
@@ -158,19 +158,35 @@ Marketo Qualifier只读取它发送的电子邮件回复，而不会读取收件
 1. 在&#x200B;**[!UICONTROL 添加字段]**&#x200B;步骤中，要导入CRM字段，请搜索并选择它们。 然后，要继续，请选择&#x200B;**[!UICONTROL 下一步]**。 每个字段显示其&#x200B;**[!UICONTROL 显示名称]**、**[!UICONTROL 字段名称]**&#x200B;和&#x200B;**[!UICONTROL 数据类型]**。
 1. 对于&#x200B;**[!UICONTROL 潜在客户]**、**[!UICONTROL 联系人]**、**[!UICONTROL 帐户]**&#x200B;和&#x200B;**[!UICONTROL 机会]**&#x200B;分区，为[潜在客户](prospects.md#filter-and-find-prospects)列表或[出站工作流目标](outbound-workflows.md#step-2-configure-targeting-filters)中代表所需的每个字段启用&#x200B;**[!UICONTROL 可筛选]**。
 
-   如果某个字段的数据类型不支持过滤，或者该字段已用于其他部分，则无法使其可过滤。
+   支持的类型包括链接到其他CRM记录的字段（例如“所有者”、“创建者”、“促销活动”或“父帐户”）和编号字段（例如“否”）。 员工的ID。 如果某个字段的数据类型不支持过滤，或者该字段已用于其他部分，则无法使其可过滤。
 
    可过滤的帐户字段允许代表按其关联帐户的属性（如行业、地区或帐户类型）过滤联系人。 他们可以组合客户、联系人和机会筛选器以定义哪些联系人符合出站工作流的条件。 帐户字段筛选可用于Salesforce和Microsoft Dynamics 365。
+
+   **[!UICONTROL 潜在客户]**&#x200B;列表中也提供了可过滤的联系人和帐户字段。 代表可以将这些字段与商机筛选器相结合，以按其链接的联系人和帐户中的详细信息查找商机。 相同的字段映射同时支持“潜在客户”和“联系人”列表。
 
    在&#x200B;**[!UICONTROL 我的Opportunity Contacts]**&#x200B;中，可筛选的Opportunity字段显示为单独的列，带有&#x200B;**[!UICONTROL 阶段(Opportunity)]**&#x200B;之类的标签。 后缀可将机会属性与关联联系人上的字段区分开来。
 
 1. 在&#x200B;**[!UICONTROL 预览]**&#x200B;步骤中，确认您的选择并选择&#x200B;**[!UICONTROL 添加]**。
 
+链接到其他CRM记录的字段在潜在客户列表、潜在客户页面和CRM个性化令牌的电子邮件中显示链接记录的名称。
+
 要稍后更改节，请选择节卡片上的&#x200B;**[!UICONTROL 编辑]**。 要删除分区，请在分区卡中选择&#x200B;**[!UICONTROL 删除]**。 要删除单个字段，请在字段行中选择删除操作。 确认每次删除。
 
 ## 配置活动同步（出站映射） {#configure-activity-sync-outbound-mapping}
 
-Activity Sync会将Marketo Qualifier外联活动写入您的CRM和Marketo。 已发送、已打开、已单击和已回复的电子邮件活动包括出站工作流名称。 代表可以在CRM中查看活动，而营销团队可以在潜在客户评分和参与时间线中使用Marketo活动。
+Activity Sync将Marketo Qualifier外联活动写入您的CRM和[!DNL Marketo Engage]。 已发送、已打开、已单击和已回复的电子邮件活动包括出站工作流名称。 预订的会议、LinkedIn InMails以及来自出站工作流的呼叫也会记录在Marketo Engage中匹配人员的&#x200B;**[!UICONTROL 活动日志]**&#x200B;中：
+
+| 活动 | 记录时间 |
+| --- | --- |
+| **[!UICONTROL 已预订销售会议]** | 潜在客户通过代表的预订链接预订会议。 |
+| **[!UICONTROL 销售LinkedIn活动]** | 代表将LinkedIn InMail任务标记为完成。 |
+| **[!UICONTROL 销售电话]** | 代表将电话呼叫任务标记为完成。 |
+
+这些销售活动包括“出站工作流”名称、代表以及会议时间、InMail内容或电话备注等详细信息。 它们会在后台自动记录，代表无需执行额外操作，并且可在所有生产地区使用：北美、欧洲、中东和非洲地区以及澳大利亚。
+
+营销人员可以使用智能列表触发器和过滤器、营销活动、评分和报表中的活动。 例如，使用&#x200B;**[!UICONTROL 已预订的销售会议]**&#x200B;筛选器来查找在过去30天内从特定出站工作流预订了销售会议的人员。 会议活动还具有&#x200B;**[!UICONTROL Books Sales Meeting]**&#x200B;触发器和&#x200B;**[!UICONTROL Not Booked Sales Meeting]**&#x200B;筛选器。
+
+要配置活动同步，请执行以下操作：
 
 1. 在连接的CRM信息卡上，选择&#x200B;**[!UICONTROL 管理]**。
 1. 打开&#x200B;**[!UICONTROL 出站映射]**&#x200B;选项卡。
@@ -195,7 +211,7 @@ Activity Sync会将Marketo Qualifier外联活动写入您的CRM和Marketo。 已
 选择退出设置会在每封出站电子邮件后附加取消订阅页脚。 标准用户无法针对单个电子邮件将其关闭。
 
 1. 在左侧导航中，展开&#x200B;**[!UICONTROL 管理]**，然后选择&#x200B;**[!UICONTROL 管理设置]**。
-1. 选择&#x200B;**[!UICONTROL 合规性]**&#x200B;下的&#x200B;**[!UICONTROL 电子邮件设置]**。
+1. 在&#x200B;**[!UICONTROL 合规性]**&#x200B;下的Select **[!UICONTROL 电子邮件设置]**。
 1. 打开每封电子邮件的&#x200B;**[!UICONTROL 包含选择退出链接]**。
 1. 在&#x200B;**[!UICONTROL 选择退出消息模板]**&#x200B;中，输入页脚文本。 包含将显示可点击取消订阅链接的`{opt_out_link}`令牌。
 

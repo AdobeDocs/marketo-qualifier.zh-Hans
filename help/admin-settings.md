@@ -26,9 +26,9 @@ level_v2:
 topic_v2:
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: df256cf271296b82fab2ed10725a0d6bd165e05b
+source-git-commit: 2185b47c53a2382dc2e6baa8bf62bb3118c4410a
 workflow-type: tm+mt
-source-wordcount: '1368'
+source-wordcount: '1540'
 ht-degree: 0%
 ---
 
@@ -36,7 +36,7 @@ ht-degree: 0%
 
 使用&#x200B;**[!UICONTROL 管理员设置]**&#x200B;配置CRM集成、管理知识中心和配置电子邮件选择退出。
 
-[!DNL Adobe Marketo Qualifier]连接到Salesforce或Microsoft Dynamics 365。 该连接使Account Qualification Agent (AQA)可以一致地查看潜在客户、客户、联系人、活动和所有者。 Marketo Qualifier还可以将外联活动和选择退出状态写回CRM，并将外联活动与Marketo同步。
+[!DNL Adobe Marketo Qualifier]它连接到Salesforce或Microsoft Dynamics 365。 该连接使Account Qualification Agent (AQA)可以一致地查看潜在客户、客户、联系人、活动和所有者。 Marketo Qualifier还可以将外联活动和选择退出状态写回CRM，并将外联活动与Marketo同步。
 
 要配置CRM连接、字段映射和活动同步，请转到&#x200B;**[!UICONTROL 管理]** > **[!UICONTROL 管理员设置]** > **[!UICONTROL CRM连接]**。 标准用户可以使用配置的CRM数据和过滤器，但无法更改这些设置。 若要首次连接CRM，请参阅[开始使用](getting-started.md#connect-your-crm)。
 
@@ -71,31 +71,41 @@ Marketo Qualifier从CRM中读取用户、联系人、所有者映射、潜在客
 
 >[!NOTE]
 >
->[开始使用](getting-started.md#connect-your-crm)中的凭据步骤描述了对CRM对象的读取权限。 如果您启用了活动同步或选择退出写回，请与您的CRM管理员合作以授予CRM配置所需的相应写访问权限。
+>[开始使用](getting-started.md#connect-your-crm)中的凭据步骤描述了对CRM对象的读取权限。 要授予CRM配置所需的相应写入权限，请在打开活动同步或选择退出回写功能时与您的CRM管理员合作。
 
 ## 映射CRM字段（入站映射）
 
 连接CRM后，为连接选择&#x200B;**[!UICONTROL 管理]**&#x200B;并打开&#x200B;**[!UICONTROL 入站映射]**。 入站映射控制Marketo Qualifier将哪些CRM字段拉入应用程序。
 
-1. 选择&#x200B;**[!UICONTROL 添加节]**。
+1. Select **[!UICONTROL 添加分区]**。
 1. 输入节名称和说明。
-1. 选择实体类型。 默认情况下已选择&#x200B;**[!UICONTROL 潜在客户]**。 **[!UICONTROL 联系人]**、**[!UICONTROL 帐户]**&#x200B;和&#x200B;**[!UICONTROL 机会]**&#x200B;也可用。
+1. Select一种实体类型。 默认情况下，系统选择&#x200B;**[!UICONTROL 潜在客户]**。 **[!UICONTROL 联系人]**、**[!UICONTROL 帐户]**&#x200B;和&#x200B;**[!UICONTROL 机会]**&#x200B;也可用。
 1. 要导入CRM字段，请选择相应的字段。
 
    每个字段行显示其&#x200B;**[!UICONTROL 显示名称]**、**[!UICONTROL 字段名称]**&#x200B;和&#x200B;**[!UICONTROL 数据类型]**。
 
 1. 针对您想要在&#x200B;**[!UICONTROL 潜在客户]**&#x200B;列表和[出站工作流目标](outbound-workflows.md#step-2-configure-targeting-filters)中作为筛选器提供的每个潜在客户、联系人、帐户或机会字段，启用&#x200B;**[!UICONTROL 可筛选]**。
+
+   支持的类型包括链接到其他CRM记录的字段：“所有者”、“促销活动”或“父帐户”，或者数值字段，如“否”。 员工的ID。 如果某个字段的数据类型支持过滤，或者该字段已在其他部分中使用，则该字段是可过滤的。
+
 1. 预览该部分并选择&#x200B;**[!UICONTROL 添加]**。
 
 映射的字段显示在Marketo Qualifier的相应区域中：
 
 * 目标客户字段显示在&#x200B;**[!UICONTROL 人员]**&#x200B;选项卡上。
+* 映射的联系人字段可在&#x200B;**[!UICONTROL 潜在客户]**&#x200B;列表中显示为列。 可使用与&#x200B;**[!UICONTROL 联系人]**&#x200B;列表相同的设置，可过滤的联系人和帐户字段也可作为“潜在客户”过滤器。
 * 帐户字段显示在&#x200B;**[!UICONTROL 帐户]**&#x200B;选项卡上。 在具有&#x200B;**[!UICONTROL 帐户]**&#x200B;实体类型的部分中，使字段可筛选，以便代表可以按其关联帐户的属性（如行业、区域或帐户类型）筛选联系人。
 * 机会字段显示在&#x200B;**[!UICONTROL 帐户机会]**&#x200B;部分中。 可过滤的商机字段在&#x200B;**[!UICONTROL 我的商机联系人]**&#x200B;中也会显示为它们自己的列，并带有标签，如&#x200B;**[!UICONTROL 阶段（商机）]**，以便与联系人字段区分开。
+
+链接到其他CRM记录的字段会在潜在客户列表、潜在客户页面和电子邮件个性化令牌中显示链接记录的名称。
 
 帐户字段筛选可用于Salesforce和Microsoft Dynamics 365。 代表可以合并可过滤的客户、联系人和机会字段，以查找联系人并定义Outbound Workflow定位标准。
 
 ## 配置活动同步（出站映射）
+
+活动同步将电子邮件活动和销售跟进从出站工作流写入[!DNL Marketo Engage]中的匹配人员。 除了跟踪电子邮件参与情况之外，当代表完成这些任务时，它会记录&#x200B;**[!UICONTROL 已预订的销售会议]**、**[!UICONTROL Sales LinkedIn活动]**&#x200B;和&#x200B;**[!UICONTROL 销售电话]**。
+
+活动包括“出站工作流”名称、代表以及会议或任务详细信息。 营销人员可以在智能列表、营销策划、评分和报表中使用它们。 它们会在后台自动记录，并可在北美、欧洲、中东和非洲地区以及澳大利亚使用。 有关活动详细信息和智能列表示例，请参阅[配置活动同步](integrations.md#configure-activity-sync-outbound-mapping)。
 
 1. 从&#x200B;**[!UICONTROL CRM连接]**&#x200B;中，为连接的CRM选择&#x200B;**[!UICONTROL 管理]**。
 1. 打开&#x200B;**[!UICONTROL 出站映射]**。
@@ -117,7 +127,7 @@ Marketo Qualifier从CRM中读取用户、联系人、所有者映射、潜在客
 * 由代表删除，或工作流已完成，无回复
 * 已选择退出或电子邮件已退回
 
-字段值可以使用动态令牌进行个性化，以便CRM更新反映潜在客户的实际历程而不是静态值。 令牌可用于了解代表姓名、出站工作流名称以及会议日期和时间等详细信息。
+字段值可以使用动态令牌进行个性化，以便CRM更新反映潜在客户的实际历程而不是静态值。 令牌可提供代表姓名、出站工作流名称以及会议日期和时间等详细信息。
 
 只写入与CRM兼容的值，一个失败字段不会阻止其他字段，并且临时问题会自动重试。 每次更新都会进行跟踪，以便您能够查看已同步的内容以及需要注意的内容。
 
@@ -126,10 +136,10 @@ Marketo Qualifier从CRM中读取用户、联系人、所有者映射、潜在客
 要设置CRM同步规则，请执行以下操作：
 
 1. 在左侧导航中，展开&#x200B;**[!UICONTROL 管理]**，然后选择&#x200B;**[!UICONTROL 管理员设置]** > **[!UICONTROL CRM连接]**。
-1. 为连接的CRM选择&#x200B;**[!UICONTROL 管理]**，然后选择&#x200B;**[!UICONTROL 同步规则]**。
+1. Select **[!UICONTROL 管理]**&#x200B;连接的CRM，然后选择&#x200B;**[!UICONTROL 同步规则]**。
 1. 选择目标CRM实体和字段，将其映射到上面的工作流时刻，然后打开切换开关。
 
-通过配置CRM同步规则，销售团队可以在每个阶段查看潜在客户、联系人、客户和商机中准确、个性化的最新状态，同时减少数据滞后和手动工作。
+配置了CRM同步规则后，销售团队可以看到潜在客户、联系人、客户和商机的最新准确状态，从而减少数据滞后和手动工作。
 
 ## 构建知识中心行动手册 {#knowledge-center}
 
@@ -140,7 +150,7 @@ Marketo Qualifier从CRM中读取用户、联系人、所有者映射、潜在客
 1. 在左侧导航中，展开&#x200B;**[!UICONTROL 管理]**，选择&#x200B;**[!UICONTROL 管理员设置]**，然后选择&#x200B;**[!UICONTROL 知识中心]**。
 1. 设置Marketo Qualifier用于调查您的公司和草稿电子邮件的&#x200B;**[!UICONTROL 公司名称]**&#x200B;和&#x200B;**[!UICONTROL 公司URL]**。
 1. 以PDF、PPTX或DOCX格式上传销售重头戏、理想客户档案(ICP)、定位指南和其他销售宣传资料。
-1. 选择&#x200B;**[!UICONTROL 生成行动手册]**。
+1. Select **[!UICONTROL 生成行动手册]**。
 
 页面显示最近构建的剧本的状态，并提供上传内容后的下一个操作。 要在生成后检索最新状态，请选择&#x200B;**[!UICONTROL 刷新]**。
 
@@ -153,20 +163,20 @@ Marketo Qualifier从CRM中读取用户、联系人、所有者映射、潜在客
 当剧本准备就绪时，代表可以在两个地方使用它：
 
 * **出站电子邮件提示** — 在接触点提示中，命名文档并描述要使用的上下文。 例如，输入`Use the ABC positioning guide from the Knowledge Center and focus on the security value proposition`。 请参阅[配置接触点](outbound-workflows.md#step-3-generate-and-review-touchpoints)。
-* **AI聊天**：请参阅您问题中的知识中心。 例如，输入`From the Knowledge Center, help me position our security solution for ABC Corp before tomorrow's call`。 查看[人工智能聊天](ai-assistant.md)。
+* **AI聊天**：请参阅您问题中的知识中心。 例如，输入`From the Knowledge Center, help me position the security solution for ABC Corp before tomorrow's call`。 查看[人工智能聊天](ai-assistant.md)。
 
 在这两种情况下，生成的内容都反映了行动手册中的消息传递，而不是通用研究。
 
 ## 配置全局电子邮件选择退出
 
 1. 在左侧导航中，展开&#x200B;**[!UICONTROL 管理]**，然后选择&#x200B;**[!UICONTROL 管理设置]**。
-1. 选择&#x200B;**[!UICONTROL 合规性]**&#x200B;下的&#x200B;**[!UICONTROL 电子邮件设置]**。
-1. 打开每封电子邮件中的&#x200B;**[!UICONTROL 包含选择退出链接]**&#x200B;以将取消订阅页脚附加到出站电子邮件。
-1. 在&#x200B;**[!UICONTROL 选择退出消息模板]**&#x200B;中，输入页脚文本。 在应该显示取消订阅链接的位置包含`{opt_out_link}`令牌。
+1. 在&#x200B;**[!UICONTROL 合规性]**&#x200B;下的Select **[!UICONTROL 电子邮件设置]**。
+1. 要将取消订阅页脚附加到出站电子邮件，请打开每封电子邮件中的&#x200B;**[!UICONTROL 包含选择退出链接]**。
+1. 在&#x200B;**[!UICONTROL 选择退出消息模板]**&#x200B;中，输入页脚文本。 包含显示取消订阅链接的`{opt_out_link}`令牌。
 
 设置会自动保存。
 
-当目标客户选择链接时，Marketo Qualifier停止向该目标客户发送电子邮件，并将选择退出状态同步到连接的CRM。 Marketo Qualifier还可以在潜在客户的电子邮件回复中识别明确的选择退出请求（如“请停止通过电子邮件发送我”或“取消订阅”），并自动将潜在客户标记为选择退出。 应用相同的&#x200B;**[!UICONTROL 选择退出]**&#x200B;状态和徽章，并且不再发送接触点。 无需其他设置。 未明确要求停止的回复（例如“当前未要求停止”）不被视为选择退出。 查看回复中的[选择退出请求](outbound-workflows.md#opt-out-requests-in-replies)。
+当目标客户选择链接时，Marketo Qualifier停止向该目标客户发送电子邮件，并将选择退出状态同步到连接的CRM。 Marketo Qualifier会识别潜在客户电子邮件回复中的选择退出请求（如“请停止通过电子邮件发送我”或“取消订阅”），并将潜在客户标记为选择退出。 应用相同的&#x200B;**[!UICONTROL 选择退出]**&#x200B;状态和徽章，并且不再发送接触点。 无需其他设置。 未明确要求停止的回复（例如“当前未要求停止”）不被视为选择退出。 查看回复中的[选择退出请求](outbound-workflows.md#opt-out-requests-in-replies)。
 
 ## 参考：示例API参数
 
